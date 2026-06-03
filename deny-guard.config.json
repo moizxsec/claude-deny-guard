@@ -1,0 +1,17 @@
+{
+  "paths": [
+    "**/.env",
+    "**/.env.*",
+    "**/*.pem",
+    "**/*.key",
+    "**/id_rsa",
+    "**/.aws/credentials",
+    "**/.ssh/**",
+    "**/secrets/**"
+  ],
+  "commands": [
+    "(^|\\s)curl(\\s|$)",
+    "(^|\\s)wget(\\s|$)"
+  ],
+  "allowSelfEdit": false
+}

@@ -1,0 +1,16 @@
+{
+  "//": "Manual wiring (no plugin install). Drop this block into .claude/settings.json. Adjust the path to deny-guard.mjs.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/deny-guard.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

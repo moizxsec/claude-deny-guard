@@ -1,0 +1,21 @@
+{
+  "name": "deny-guard",
+  "version": "0.1.0",
+  "description": "PreToolUse hook that enforces deny-list rules Claude Code's native permissions.deny currently drops (issues #6699, #11226, #28812, #37210, #52822). Protects secrets (.env, keys) and the enforcement layer itself.",
+  "author": "community",
+  "license": "MIT",
+  "keywords": ["claude-code", "security", "permissions", "hook", "deny", "secrets"],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/deny-guard.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
